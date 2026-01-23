@@ -58,10 +58,15 @@ function testPoly( footprint: Footprint, lon: number, lat: number ) {
 router.get( "/", async ( req, res, next ) => {
     const queryParams: any = parseQueryString( req.query )
     const where: object[] = [];
+    const delimiter = " ";
 
     if (queryParams.phaseSequence) {
+        console.log(queryParams.phaseSequence);
+        
         queryParams.phaseSequence.split(",").map(( ps: string ) => {
-            const [phase, sequence] = ps.split('-');
+            console.log(ps);
+            const [phase, sequence] = ps.split(delimiter);
+            console.log(phase,sequence);
             const obj = {
                 targetId: queryParams.targetId ? queryParams.targetId : null,
                 sequenceTitle: sequence,

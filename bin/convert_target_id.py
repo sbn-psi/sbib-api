@@ -4,6 +4,7 @@ import sys
 import re
 
 filename = str(sys.argv[1])
+target_id = str(sys.argv[2])
 outfile = re.sub(r'.sql', '.sql.out', filename)
 
 def main( file ):
@@ -12,7 +13,7 @@ def main( file ):
             # ADD target_id column
             line = re.sub( r'\(`image_name`', '(`target_id`, `image_name`', line)
             # SET target_id
-            line = re.sub( r'^\(', '(1, ', line )
+            line = re.sub( r'^\(', '(' + target_id + ', ', line )
             # REPLACE single quotes with double quotes and ADD new line
             line = re.sub( r'\'' ,'"', line )
             # WRITE line to output file
